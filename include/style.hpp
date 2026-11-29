@@ -61,7 +61,7 @@ namespace Style {
 		Cross,
 	};
 
-	constexpr auto symbol(Mark mark) -> std::string_view {
+	constexpr auto symbol(const Mark mark) -> std::string_view {
 		switch (mark) {
 			case Mark::None:  return "";
 			case Mark::Tick:  return TICK;
