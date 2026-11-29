@@ -15,7 +15,7 @@ namespace Settings {
 	};
 
 	struct Widths {
-		std::size_t max    = 300;
+		std::size_t max    = 255;
 		std::size_t name   = 20;
 		std::size_t path   = 50;
 		std::size_t remote = 50;
@@ -23,7 +23,7 @@ namespace Settings {
 	};
 
 	struct Column {
-		std::size_t  width;
+		std::size_t width;
 		Style::Color color;
 	};
 

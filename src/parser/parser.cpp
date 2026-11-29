@@ -56,7 +56,10 @@ namespace {
 	template <typename CommandType>
 	auto with_name_or_all(std::span<const std::string_view> args) -> Command {
 		if (args.size() == 1 && (args.front() == "--all" || args.front() == "-a")) {
-			return CommandType{.all = true, .name = std::nullopt};
+			return CommandType{
+				.name = std::nullopt,
+				.all = true,
+			};
 		}
 		return parser_with_name<CommandType>(args);
 	}
@@ -91,8 +94,8 @@ namespace {
 				}
 
 				return CommandType{
-					.number = *number,
 					.name   = *name,
+					.number = *number,
 				};
 			}
 			default:
@@ -167,9 +170,9 @@ namespace {
 			return Cmd::Unknown{.message = parts.error()};
 		}
 		return Cmd::Git::Commit{
-			.tracked_only = tracked_only,
 			.name         = parts->name,
 			.message      = parts->extra,
+			.tracked_only = tracked_only,
 		};
 	}
 
@@ -180,8 +183,8 @@ namespace {
 			return Cmd::Unknown{.message = name.error()};
 		}
 		return Cmd::Git::Push{
-			.branch_upstream = upstream,
 			.name            = *name,
+			.branch_upstream = upstream,
 		};
 	}
 
@@ -203,8 +206,8 @@ namespace {
 			return Cmd::Unknown{.message = name.error()};
 		}
 		return Cmd::Git::Log{
-			.oneline = oneline,
 			.name    = *name,
+			.oneline = oneline,
 		};
 	}
 

@@ -50,29 +50,29 @@ namespace Cmd {
 	namespace Git {
 
 		struct Status {
-			bool                       all = false;
 			std::optional<std::string> name;
+			bool                       all = false;
 		};
 
 		struct Commit {
-			bool                       tracked_only = false;
 			std::optional<std::string> name;
 			std::optional<std::string> message;
+			bool                       tracked_only = false;
 		};
 
 		struct Push {
-			bool                       branch_upstream = false;
 			std::optional<std::string> name;
+			bool                       branch_upstream = false;
 		};
 
 		struct Pull {
-			bool                       all = false;
 			std::optional<std::string> name;
+			bool                       all = false;
 		};
 
 		struct Fetch {
-			bool                       all = false;
 			std::optional<std::string> name;
+			bool                       all = false;
 		};
 
 		struct Branch {
@@ -85,8 +85,8 @@ namespace Cmd {
 		};
 
 		struct Log {
-			bool                       oneline = false;
 			std::optional<std::string> name;
+			bool                       oneline = false;
 		};
 
 		struct Diff {
@@ -106,8 +106,8 @@ namespace Cmd {
 		namespace Issue {
 
 			struct List {
-				bool                       all = false;
 				std::optional<std::string> name;
+				bool                       all = false;
 			};
 
 			struct Create {
@@ -115,18 +115,18 @@ namespace Cmd {
 			};
 
 			struct Edit {
-				int                        number = 0;
 				std::optional<std::string> name;
+				int                        number = 0;
 			};
 
 			struct View {
-				int                        number = 0;
 				std::optional<std::string> name;
+				int                        number = 0;
 			};
 
 			struct Close {
-				int                        number = 0;
 				std::optional<std::string> name;
+				int                        number = 0;
 			};
 
 		} // namespace Issue
@@ -134,8 +134,8 @@ namespace Cmd {
 		namespace Request {
 
 			struct List {
-				bool                       all = false;
 				std::optional<std::string> name;
+				bool                       all = false;
 			};
 
 			struct Create {
@@ -143,18 +143,18 @@ namespace Cmd {
 			};
 
 			struct Edit {
-				int                        number = 0;
 				std::optional<std::string> name;
+				int                        number = 0;
 			};
 
 			struct View {
-				int                        number = 0;
 				std::optional<std::string> name;
+				int                        number = 0;
 			};
 
 			struct Close {
-				int                        number = 0;
 				std::optional<std::string> name;
+				int                        number = 0;
 			};
 
 			struct Merge {

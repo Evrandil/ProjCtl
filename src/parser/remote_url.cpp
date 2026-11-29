@@ -16,7 +16,7 @@ namespace {
 	// Splits a remote URL into host and path. Two shapes:
 	//   scheme://[user@]host[:port]/path     (https, http, ssh, git)
 	//   [user@]host:path                     (scp-like ssh)
-	auto split_remote(std::string_view remote) -> std::expected<RemoteParts, std::string> {
+	auto split_remote(const std::string_view remote) -> std::expected<RemoteParts, std::string> {
 		if (const std::size_t scheme_end = remote.find("://"); scheme_end != std::string_view::npos) {
 			const std::string_view rest = remote.substr(scheme_end + 3);
 
@@ -50,7 +50,7 @@ namespace {
 	}
 } // namespace
 
-auto host_from_remote(std::string_view remote) -> std::expected<HostOption, std::string> {
+auto host_from_remote(const std::string_view remote) -> std::expected<HostOption, std::string> {
 	const std::expected<RemoteParts, std::string> parts = split_remote(remote);
 	if (!parts) {
 		return std::unexpected(parts.error());
@@ -65,7 +65,7 @@ auto host_from_remote(std::string_view remote) -> std::expected<HostOption, std:
 	return HostOption::Unknown;
 }
 
-auto short_from_remote(std::string_view remote) -> std::expected<std::string_view, std::string> {
+auto short_from_remote(const std::string_view remote) -> std::expected<std::string_view, std::string> {
 	const std::expected<RemoteParts, std::string> parts = split_remote(remote);
 	if (!parts) {
 		return std::unexpected(parts.error());

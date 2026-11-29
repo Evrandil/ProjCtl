@@ -14,7 +14,7 @@ enum class ProjectType : std::uint8_t {
 	Unknown,
 };
 
-constexpr auto project_type_to_string(ProjectType type) -> std::string_view {
+constexpr auto project_type_to_string(const ProjectType type) -> std::string_view {
 	switch (type) {
 		case ProjectType::Rust:    return "Rust";
 		case ProjectType::CMake:   return "CMake/C++";
@@ -27,7 +27,7 @@ constexpr auto project_type_to_string(ProjectType type) -> std::string_view {
 	return "No type";
 }
 
-constexpr auto build_command_for(ProjectType type) -> std::optional<std::string_view> {
+constexpr auto build_command_for(const ProjectType type) -> std::optional<std::string_view> {
 	switch (type) {
 		case ProjectType::Rust:  return "cargo build 2>&1";
 		case ProjectType::CMake: return "cmake -S . -B build -G Ninja 2>&1 && cmake --build build 2>&1";
@@ -37,7 +37,7 @@ constexpr auto build_command_for(ProjectType type) -> std::optional<std::string_
 	}
 }
 
-constexpr auto run_command_for(ProjectType type) -> std::optional<std::string_view> {
+constexpr auto run_command_for(const ProjectType type) -> std::optional<std::string_view> {
 	switch (type) {
 		case ProjectType::Rust:  return "cargo run 2>&1";
 		case ProjectType::CMake: return std::nullopt;
