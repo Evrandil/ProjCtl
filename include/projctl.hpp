@@ -35,12 +35,13 @@ class ProjCtl {
 	const std::filesystem::path           data_path;
 
 	const Config       config;
-	const bool         use_colors;
+	bool         use_colors;
 	[[nodiscard]] auto paint(Style::Color color) const -> std::string_view;
 	[[nodiscard]] auto reset() const -> std::string_view;
 
 	auto               load_projects() -> void;
 	[[nodiscard]] auto save() const -> std::expected<void, std::string>;
+	[[nodiscard]] auto save_table(const std::string& name, const std::vector<TableField>& rows, const std::vector<Row>& table) const -> std::expected<void, std::string>;
 	[[nodiscard]] auto project_find(const std::optional<std::string>& name) const
 		-> std::expected<ProjectIterator, std::string>;
 	[[nodiscard]] auto current_project_name() const -> std::optional<std::string>;
@@ -102,11 +103,13 @@ class ProjCtl {
 	[[nodiscard]] auto handle(const Cmd::GH::Status& /*unused*/) const -> BatchResult;
 	[[nodiscard]] auto handle(const Cmd::GH::RepoList& /*unused*/) const -> BatchResult;
 	[[nodiscard]] auto handle(const Cmd::GH::Issue::List& cmd) const -> OneOrAll;
+	[[nodiscard]] auto handle(const Cmd::GH::Issue::Save& cmd) -> ResultString;
 	[[nodiscard]] auto handle(const Cmd::GH::Issue::Create& cmd) const -> ResultInt;
 	[[nodiscard]] auto handle(const Cmd::GH::Issue::Edit& cmd) const -> ResultInt;
 	[[nodiscard]] auto handle(const Cmd::GH::Issue::View& cmd) const -> ResultString;
 	[[nodiscard]] auto handle(const Cmd::GH::Issue::Close& cmd) const -> ResultString;
 	[[nodiscard]] auto handle(const Cmd::GH::Request::List& cmd) const -> OneOrAll;
+	[[nodiscard]] auto handle(const Cmd::GH::Request::Save& cmd) const -> ResultInt;
 	[[nodiscard]] auto handle(const Cmd::GH::Request::Create& cmd) const -> ResultInt;
 	[[nodiscard]] auto handle(const Cmd::GH::Request::Edit& cmd) const -> ResultInt;
 	[[nodiscard]] auto handle(const Cmd::GH::Request::View& cmd) const -> ResultString;

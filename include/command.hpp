@@ -110,6 +110,11 @@ namespace Cmd {
 				bool                       all = false;
 			};
 
+			struct Save {
+				std::optional<std::string> name;
+				bool                       all = false;
+			};
+
 			struct Create {
 				std::optional<std::string> name;
 			};
@@ -134,6 +139,11 @@ namespace Cmd {
 		namespace Request {
 
 			struct List {
+				std::optional<std::string> name;
+				bool                       all = false;
+			};
+
+			struct Save {
 				std::optional<std::string> name;
 				bool                       all = false;
 			};
@@ -190,11 +200,13 @@ using Command = std::variant<
 	Cmd::GH::Status,
 	Cmd::GH::RepoList,
 	Cmd::GH::Issue::List,
+	Cmd::GH::Issue::Save,
 	Cmd::GH::Issue::Create,
 	Cmd::GH::Issue::Edit,
 	Cmd::GH::Issue::View,
 	Cmd::GH::Issue::Close,
 	Cmd::GH::Request::List,
+	Cmd::GH::Request::Save,
 	Cmd::GH::Request::Create,
 	Cmd::GH::Request::Edit,
 	Cmd::GH::Request::View,

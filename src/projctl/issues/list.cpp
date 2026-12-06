@@ -26,7 +26,7 @@ auto ProjCtl::issues(const ProjectEntry& project) const -> ResultString {
 		project_name,
 		reset()
 	);
-	const std::expected list = GitHostInterface::issue_list(content.path.string());
+	const std::expected list = GitHostInterface::issue_list(content.path);
 	if (!list) {
 		return std::unexpected(
 			std::format(
